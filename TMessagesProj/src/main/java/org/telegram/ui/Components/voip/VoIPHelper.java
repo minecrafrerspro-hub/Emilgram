@@ -37,6 +37,7 @@ import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.R;
 import org.telegram.messenger.SendMessagesHelper;
 import org.telegram.messenger.UserConfig;
+import org.telegram.messenger.UserObject;
 import org.telegram.messenger.voip.Instance;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.ConnectionsManager;
@@ -103,6 +104,18 @@ public class VoIPHelper {
 			return;
 		}
 
+		if (activity == null || user == null) {
+			return;
+		}
+		new AlertDialog.Builder(activity)
+				.setTitle(LocaleController.getString(R.string.EmigramCallConfirmTitle))
+				.setMessage(LocaleController.formatString(R.string.EmigramCallConfirmText, UserObject.getUserName(user)))
+				.setPositiveButton(LocaleController.getString(R.string.Call), (dialog, which) -> proceedCall(user, videoCall, canVideoCall, activity, accountInstance))
+				.setNegativeButton(LocaleController.getString(R.string.Cancel), null)
+				.show();
+	}
+
+	private static void proceedCall(TLRPC.User user, boolean videoCall, boolean canVideoCall, final Activity activity, AccountInstance accountInstance) {
 		if (Build.VERSION.SDK_INT >= 23) {
 			int code;
 			ArrayList<String> permissions = new ArrayList<>();

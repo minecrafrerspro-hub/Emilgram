@@ -4784,7 +4784,8 @@ public class LocaleController {
         final Context context = ApplicationLoader.applicationContext;
         String value;
 
-        if (BuildVars.USE_CLOUD_STRINGS) {
+        // Emigram: the server language pack must not override the app name
+        if (BuildVars.USE_CLOUD_STRINGS && stringRes != R.string.AppName && stringRes != R.string.AppNameBeta) {
             value = localizationExternal.getByResNameOrResId(context, key, stringRes);
             if (value != null) {
                 return value;

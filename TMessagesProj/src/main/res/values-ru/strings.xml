@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="AppName">Telegram</string>
-    <string name="AppNameBeta">Telegram Beta</string>
+    <string name="AppName">Emigram</string>
+    <string name="AppNameBeta">Emigram Beta</string>
     <string name="LanguageName">Русский</string>
     <string name="English">Английский</string>
     <string name="LanguageNameInEnglish">Russian</string>
@@ -263,4 +263,8 @@
     <string name="RemindTodayAt">\'Отправить сегодня в\' HH:mm</string>
     <string name="RemindDayAt">\'Отправить\' d MMM \'в\' HH:mm</string>
     <string name="RemindDayYearAt">\'Напомнить\' d MMM yyyy \'в\' HH:mm</string>
+    <string name="EmigramCopyId">Копировать ID</string>
+    <string name="EmigramIdCopied">ID скопирован</string>
+    <string name="EmigramCallConfirmTitle">Начать звонок?</string>
+    <string name="EmigramCallConfirmText">Позвонить пользователю %1$s?</string>
 </resources>

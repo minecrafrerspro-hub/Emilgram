@@ -107,6 +107,10 @@ public class VoIPHelper {
 		if (activity == null || user == null) {
 			return;
 		}
+		if (!org.telegram.messenger.EmigramConfig.get(org.telegram.messenger.EmigramConfig.CONFIRM_CALLS)) {
+			proceedCall(user, videoCall, canVideoCall, activity, accountInstance);
+			return;
+		}
 		new AlertDialog.Builder(activity)
 				.setTitle(LocaleController.getString(R.string.EmigramCallConfirmTitle))
 				.setMessage(LocaleController.formatString(R.string.EmigramCallConfirmText, UserObject.getUserName(user)))

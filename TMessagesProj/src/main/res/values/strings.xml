@@ -12179,4 +12179,22 @@
     <string name="EmigramIdCopied">ID copied</string>
     <string name="EmigramCallConfirmTitle">Start a call?</string>
     <string name="EmigramCallConfirmText">Call %1$s?</string>
+    <string name="EmigramSettings">Emigram settings</string>
+    <string name="EmigramSettingsInfo">Ghost mode, chats, design</string>
+    <string name="EmigramGhost">Ghost mode</string>
+    <string name="EmigramHideRead">Don\'t send read receipts</string>
+    <string name="EmigramHideTyping">Hide typing status</string>
+    <string name="EmigramHideOnline">Don\'t send online status</string>
+    <string name="EmigramGhostInfo">Unofficial ghost mode breaks the service API rules and your account may be restricted. Sending a message can still show you as online. Unread counters may come back.</string>
+    <string name="EmigramChats">Chats</string>
+    <string name="EmigramConfirmCalls">Confirm before calling</string>
+    <string name="EmigramConfirmStickers">Confirm before sending a sticker</string>
+    <string name="EmigramSeconds">Show seconds in message time</string>
+    <string name="EmigramDesign">Design</string>
+    <string name="EmigramTransparent">More transparent panels</string>
+    <string name="EmigramRestartInfo">Restart the app to apply design and time changes.</string>
+    <string name="EmigramStickerConfirm">Send this sticker?</string>
+    <string name="EmigramChannelTitle">Emigram channel</string>
+    <string name="EmigramChannelText">Subscribe to @emilyse_messenger?</string>
+    <string name="EmigramSubscribe">Subscribe</string>
 </resources>

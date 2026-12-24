@@ -7356,9 +7356,39 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         canShowStoryHint = true;
     }
 
+    private boolean emigramChannelRequested;
+
+    private void offerEmigramChannel() {
+        final long selfId = getUserConfig().getClientUserId();
+        if (emigramChannelRequested || selfId == 0 || !org.telegram.messenger.EmigramConfig.shouldOfferChannel(selfId)) {
+            return;
+        }
+        emigramChannelRequested = true;
+        getMessagesController().getUserNameResolver().resolve("emilyse_messenger", peerId -> {
+            if (peerId == null || peerId >= 0 || peerId == Long.MAX_VALUE || getParentActivity() == null) {
+                return;
+            }
+            final TLRPC.Chat chat = getMessagesController().getChat(-peerId);
+            if (chat == null || !ChatObject.isNotInChat(chat)) {
+                return;
+            }
+            org.telegram.messenger.EmigramConfig.setChannelOffered(selfId);
+            showDialog(new AlertDialog.Builder(getParentActivity())
+                    .setTitle(getString(R.string.EmigramChannelTitle))
+                    .setMessage(getString(R.string.EmigramChannelText))
+                    .setPositiveButton(getString(R.string.EmigramSubscribe), (dialog, which) ->
+                            getMessagesController().addUserToChat(chat.id, getUserConfig().getCurrentUser(), 0, null, this, null))
+                    .setNegativeButton(getString(R.string.Cancel), null)
+                    .create());
+        });
+    }
+
     @Override
     public void onBecomeFullyVisible() {
         super.onBecomeFullyVisible();
+        if (!isArchive() && folderId == 0 && initialDialogsType == 0 && !onlySelect) {
+            offerEmigramChannel();
+        }
         if (isArchive()) {
             SharedPreferences preferences = MessagesController.getGlobalMainSettings();
             boolean showArchiveHint = preferences.getBoolean("archivehint", true);

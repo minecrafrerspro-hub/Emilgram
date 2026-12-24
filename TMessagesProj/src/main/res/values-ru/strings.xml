@@ -267,4 +267,22 @@
     <string name="EmigramIdCopied">ID скопирован</string>
     <string name="EmigramCallConfirmTitle">Начать звонок?</string>
     <string name="EmigramCallConfirmText">Позвонить пользователю %1$s?</string>
+    <string name="EmigramSettings">Настройки Emigram</string>
+    <string name="EmigramSettingsInfo">Режим призрака, чаты, дизайн</string>
+    <string name="EmigramGhost">Режим призрака</string>
+    <string name="EmigramHideRead">Не отмечать прочитанным</string>
+    <string name="EmigramHideTyping">Скрывать «печатает…»</string>
+    <string name="EmigramHideOnline">Не показывать «в сети»</string>
+    <string name="EmigramGhostInfo">Режим призрака нарушает правила API сервиса: аккаунт могут ограничить. При отправке сообщения вас всё равно могут увидеть в сети. Счётчики непрочитанных могут возвращаться.</string>
+    <string name="EmigramChats">Чаты</string>
+    <string name="EmigramConfirmCalls">Спрашивать перед звонком</string>
+    <string name="EmigramConfirmStickers">Спрашивать перед отправкой стикера</string>
+    <string name="EmigramSeconds">Секунды во времени сообщений</string>
+    <string name="EmigramDesign">Дизайн</string>
+    <string name="EmigramTransparent">Более прозрачные панели</string>
+    <string name="EmigramRestartInfo">Чтобы дизайн и время обновились, перезапустите приложение.</string>
+    <string name="EmigramStickerConfirm">Отправить этот стикер?</string>
+    <string name="EmigramChannelTitle">Канал Emigram</string>
+    <string name="EmigramChannelText">Подписаться на канал @emilyse_messenger?</string>
+    <string name="EmigramSubscribe">Подписаться</string>
 </resources>

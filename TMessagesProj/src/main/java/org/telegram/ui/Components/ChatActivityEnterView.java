@@ -17355,6 +17355,8 @@ public class ChatActivityEnterView extends FrameLayout implements
     }
 
     @Override
+    private boolean emigramStickerConfirmed;
+
     public void onStickerSelected(TLRPC.Document sticker, String query, Object parent, MessageObject.SendAnimationData sendAnimationData, boolean clearsInputField, boolean notify, int scheduleDate, int scheduleRepeatPeriod) {
         if (isLiveComment) return;
         if (replyingQuote != null && parentFragment != null && replyingQuote.outdated) {
@@ -17364,6 +17366,18 @@ public class ChatActivityEnterView extends FrameLayout implements
         if (isInScheduleMode() && scheduleDate == 0) {
             AlertsCreator.createScheduleDatePickerDialog(parentActivity, parentFragment.getDialogId(), (n, s, r) -> onStickerSelected(sticker, query, parent, sendAnimationData, clearsInputField, n, s, r), resourcesProvider);
         } else {
+            if (!emigramStickerConfirmed && org.telegram.messenger.EmigramConfig.get(org.telegram.messenger.EmigramConfig.CONFIRM_STICKERS)) {
+                new org.telegram.ui.ActionBar.AlertDialog.Builder(parentActivity, resourcesProvider)
+                        .setMessage(org.telegram.messenger.LocaleController.getString(org.telegram.messenger.R.string.EmigramStickerConfirm))
+                        .setPositiveButton(org.telegram.messenger.LocaleController.getString(org.telegram.messenger.R.string.Send), (dialog, which) -> {
+                            emigramStickerConfirmed = true;
+                            onStickerSelected(sticker, query, parent, sendAnimationData, clearsInputField, notify, scheduleDate, scheduleRepeatPeriod);
+                            emigramStickerConfirmed = false;
+                        })
+                        .setNegativeButton(org.telegram.messenger.LocaleController.getString(org.telegram.messenger.R.string.Cancel), null)
+                        .show();
+                return;
+            }
             AlertsCreator.ensurePaidMessageConfirmation(currentAccount, dialog_id, 1, stars -> {
                 final Runnable runnable = () -> {
                     if (slowModeTimer > 0 && !isInScheduleMode()) {

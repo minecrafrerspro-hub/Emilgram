@@ -4780,7 +4780,19 @@ public class LocaleController {
     }
 
     @Nullable
+    // Emigram: show our name in interface texts, but keep links, usernames and Telegram's own services
+    private static final java.util.regex.Pattern EMIGRAM_BRAND =
+            java.util.regex.Pattern.compile("(?<![A-Za-z0-9_./@#-])Telegram(?![A-Za-z0-9_]|\\.[a-z]|[ \\u00a0](?:Premium|Stars|Desktop|Web|Passport|Business))");
+
     private String getStringV2(String key, @StringRes int stringRes, String fallback) {
+        final String value = getStringV2Original(key, stringRes, fallback);
+        if (value == null || !value.contains("Telegram")) {
+            return value;
+        }
+        return EMIGRAM_BRAND.matcher(value).replaceAll("Emigram");
+    }
+
+    private String getStringV2Original(String key, @StringRes int stringRes, String fallback) {
         final Context context = ApplicationLoader.applicationContext;
         String value;
 
